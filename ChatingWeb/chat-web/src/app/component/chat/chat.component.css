@@ -1,0 +1,232 @@
+/* 🌟 Main Chat Container */
+.chat-container {
+  max-width: 600px;
+  margin: 20px auto;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+}
+
+/* Logout Button */
+.logout-container {
+  text-align: right;
+  margin-bottom: 10px;
+}
+.logout-btn {
+  background-color: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Chat Card */
+.chat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header */
+.chat-header {
+  background-color: #075e54;
+  color: #fff;
+  padding: 12px 15px;
+  font-weight: 600;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Body */
+.chat-body {
+  flex: 1;
+  padding: 15px;
+  overflow-y: scroll;           /* enable scroll */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+
+/* Messages */
+.message {
+  max-width: 70%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  word-wrap: break-word;
+  font-size: 15px;
+  position: relative;
+}
+.message.me {
+  align-self: flex-end;
+  background-color: #dcf8c6;
+  border-bottom-right-radius: 4px;
+}
+.message.other {
+  align-self: flex-start;
+  background-color: #fff;
+  border-bottom-left-radius: 4px;
+}
+
+/* Time under message */
+.message-time {
+  font-size: 11px;
+  color: #888;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Footer */
+.chat-footer {
+  background-color: #f0f0f0;
+  border-top: 1px solid #ccc;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative; /* Needed for emoji picker positioning */
+}
+.chat-footer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Icon Buttons */
+.icon-btn {
+  font-size: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;   
+  justify-content: center; 
+  height: 38px;          
+}
+.icon-btn:hover {
+  color: #25d366;
+}
+
+/* Textarea */
+textarea {
+  flex: 1;
+  resize: none;
+  max-height: 120px;
+  min-height: 38px;      
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 16px;
+  overflow-y: scroll;       /* enable scroll */
+  scroll-behavior: smooth;
+}
+
+/* Send Button */
+.send-btn {
+  background-color: #25d366;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s ease;
+}
+.send-btn:hover {
+  background-color: #20b856;
+  transform: scale(1.08);
+}
+.send-btn i {
+  color: white;
+  font-size: 18px;
+}
+
+/* 🌈 Emoji Picker */
+.emoji-picker {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  height: 220px;
+  max-height: 220px;
+  overflow-y: scroll;         /* scroll works */
+  position: relative;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  scroll-behavior: smooth;
+  z-index: 1000;
+}
+
+/* Emoji Tabs (categories) */
+.emoji-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.emoji-tabs button {
+  background: #eee;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+.emoji-tabs button.active,
+.emoji-tabs button:hover {
+  background: #25d366;
+  color: #fff;
+}
+
+/* Emoji Grid */
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* Individual Emoji */
+.emoji {
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.emoji:hover {
+  transform: scale(1.3);
+}
+
+/* 🔥 Hide all scrollbars but allow scroll */
+.chat-body::-webkit-scrollbar,
+textarea::-webkit-scrollbar,
+.emoji-picker::-webkit-scrollbar {
+  display: none;
+}
+.chat-body,
+textarea,
+.emoji-picker {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chat-container { height: 100vh; margin: 0; }
+  .chat-body { padding: 10px; }
+  textarea { font-size: 16px; }
+  .emoji-picker { max-height: 200px; }
+}

@@ -1,0 +1,59 @@
+<div class="chat-container">
+  <!-- Logout -->
+  <div class="logout-container">
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-card">
+    <div class="chat-header">Chat</div>
+
+    <!-- Chat Body -->
+    <div class="chat-body" #chatBody>
+      <div *ngFor="let msg of messages" class="message" [ngClass]="msg.sender === 'me' ? 'me' : 'other'">
+        <div class="message-text">{{ msg.text }}</div>
+        <div class="message-time">{{ msg.time }}</div>
+      </div>
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <div class="chat-footer-row">
+      <!-- Emoji icon -->
+      <button class="icon-btn" (click)="toggleEmojiPicker()">
+        <i class="fa-solid fa-icons"></i>
+      </button>
+
+      <!-- Message box -->
+      <textarea [(ngModel)]="newMessage" placeholder="Type a message" (keydown.enter)="sendMessage()"
+        rows="1"></textarea>
+
+      <!-- Send button -->
+      <button class="send-btn" (click)="sendMessage()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+
+    <!-- Emoji Picker Section -->
+    <div *ngIf="showEmojiPicker" class="emoji-picker">
+      <div class="emoji-tabs">
+        <button (click)="selectCategory('smileys')" [class.active]="selectedCategory==='smileys'">😊</button>
+        <button (click)="selectCategory('love')" [class.active]="selectedCategory==='love'">❤️</button>
+        <button (click)="selectCategory('food')" [class.active]="selectedCategory==='food'">🍎</button>
+        <button (click)="selectCategory('animals')" [class.active]="selectedCategory==='animals'">🐶</button>
+        <button (click)="selectCategory('objects')" [class.active]="selectedCategory==='objects'">💻</button>
+        <button (click)="selectCategory('activities')" [class.active]="selectedCategory==='activities'">💻</button>
+        <button (click)="selectCategory('flags')" [class.active]="selectedCategory==='flags'">🚩</button>
+
+      </div>
+
+      <div class="emoji-grid">
+        <span *ngFor="let e of emojis" (click)="addEmoji(e)" class="emoji">{{ e }}</span>
+      </div>
+    </div>
+
+
+  </div>
+</div>
